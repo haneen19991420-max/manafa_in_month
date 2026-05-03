@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نشرة شهر في منافع · إبريل 2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#293AE0;--purple:#5746C6;--lp:#9286EA;
+  --navy:#0F1A3C;--bg:#EEF1F6;--lav:#E5E7FB;
+  --dark:#1A1A2E;--muted:#6B7280;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;overflow:hidden;
+  font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;
+  direction:rtl;background:var(--navy);}
+.sec{position:fixed;inset:0;overflow-y:auto;opacity:0;pointer-events:none;
+  transition:opacity .5s ease,transform .5s ease;transform:translateY(28px);
+  scrollbar-width:thin;scrollbar-color:rgba(41,58,224,.25) transparent;}
+.sec::-webkit-scrollbar{width:3px;}
+.sec::-webkit-scrollbar-thumb{background:rgba(41,58,224,.2);border-radius:2px;}
+.sec.act{opacity:1;pointer-events:all;transform:translateY(0);}
+.sec.exit{opacity:0;transform:translateY(-28px);}
+#dots{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:9999;display:flex;flex-direction:column;gap:8px;}
+.dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25);border:1.5px solid rgba(255,255,255,.45);cursor:pointer;transition:all .3s;}
+.dot.act{background:#fff;transform:scale(1.4);}
+.dot.dk{background:rgba(41,58,224,.2);border-color:rgba(41,58,224,.4);}
+.dot.dk.act{background:var(--blue);}
+#arrs{position:fixed;left:14px;top:50%;transform:translateY(-50%);z-index:9999;display:flex;flex-direction:column;gap:7px;}
+.arr-btn{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;transition:all .3s;}
+.arr-btn:hover{background:var(--blue);}
+.arr-btn.dk{border-color:rgba(41,58,224,.35);background:rgba(41,58,224,.08);color:var(--blue);}
+.arr-btn.dk:hover{background:var(--blue);color:#fff;}
+#lbl{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:2px;color:rgba(255,255,255,.4);z-index:9999;}
+#lbl.dk{color:rgba(41,58,224,.55);}
+.eye{font-size:10px;letter-spacing:3px;color:var(--lp);font-weight:700;margin-bottom:5px;text-transform:uppercase;}
+.pg-ttl{font-size:26px;font-weight:900;color:#fff;line-height:1.2;}
+.hdr{padding:36px 28px 28px;text-align:center;}
+.hdr.navy{background:var(--navy);}
+.hdr.gradient{background:linear-gradient(135deg,var(--navy),#1a2a6c);}
+.hdr.blue{background:linear-gradient(135deg,var(--blue),var(--purple));}
+.hdr.purple{background:linear-gradient(135deg,var(--purple),var(--blue));}
+.hdr-sub{font-size:13px;color:rgba(255,255,255,.45);margin-top:6px;}
+.body-wrap{max-width:920px;margin:0 auto;padding:24px 28px 44px;}
+.badge{display:inline-block;font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;}
+.b-act{background:#dcfce7;color:#15803d;}
+.b-int{background:#ede9fe;color:#5b21b6;}
+.b-std{background:#fef3c7;color:#92400e;}
+.b-sus{background:var(--bg);color:var(--muted);}
+.b-rev{background:#dbeafe;color:#1d4ed8;}
+.b-new{background:#fefce8;color:#713f12;}
+.riyal-img{height:1.1em;vertical-align:middle;display:inline-block;margin-left:3px;filter:invert(0);}
+.riyal-img.white{filter:brightness(0) invert(1);}
+
+/* S1 COVER */
+#s1{background:linear-gradient(145deg,#0a1535 0%,#1a2a6c 45%,var(--blue) 75%,var(--purple) 100%);}
+.cov{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;position:relative;overflow:hidden;}
+.cov-c{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.06);pointer-events:none;}
+.cov-c:nth-child(1){width:600px;height:600px;top:-160px;right:-160px;}
+.cov-c:nth-child(2){width:400px;height:400px;bottom:-100px;left:-100px;}
+.cov-grid{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.055) 1px,transparent 1px);background-size:28px 28px;}
+.cov-inner{position:relative;z-index:2;}
+.cov-logo{height:60px;margin-bottom:4px;}
+.cov-logo-sub{font-size:10px;letter-spacing:5px;color:rgba(255,255,255,.3);margin-bottom:30px;}
+.cov-sep{width:56px;height:2px;background:linear-gradient(90deg,var(--lp),var(--blue));margin:0 auto 24px;border-radius:1px;}
+.cov-title{font-size:clamp(38px,7vw,72px);font-weight:900;color:#fff;line-height:1;letter-spacing:-1px;margin-bottom:14px;}
+.cov-title span{color:var(--lp);}
+.cov-tag{font-size:clamp(13px,1.8vw,17px);color:rgba(255,255,255,.65);line-height:1.7;max-width:500px;margin:0 auto 30px;}
+.cov-badge{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.8);font-size:12px;letter-spacing:2px;padding:7px 20px;border-radius:22px;margin-bottom:36px;}
+.cov-cta{cursor:pointer;font-size:12px;color:rgba(255,255,255,.35);letter-spacing:2px;animation:bob 2s infinite;}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+/* S2 من نحن */
+#s2{background:#fff;}
+.miss-c{background:var(--navy);border-radius:12px;padding:24px 28px;margin-bottom:14px;position:relative;overflow:hidden;}
+.miss-c::before{content:'"';position:absolute;font-size:100px;color:rgba(41,58,224,.1);bottom:-16px;left:8px;line-height:1;}
+.mc-lbl{font-size:9px;letter-spacing:3px;color:var(--lp);font-weight:700;margin-bottom:8px;}
+.mc-txt{font-size:17px;font-weight:600;color:#fff;line-height:1.65;position:relative;z-index:1;}
+.vis-c{background:var(--bg);border-radius:0 12px 12px 0;padding:18px 22px;margin-bottom:16px;border-right:4px solid var(--blue);}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;}
+.val{background:#fff;border-radius:10px;padding:18px;text-align:center;border:1px solid var(--lav);border-top:3px solid var(--blue);transition:transform .2s;}
+.val:hover{transform:translateY(-4px);}
+.val-ic{font-size:28px;margin-bottom:8px;}
+.val-nm{font-size:16px;font-weight:800;color:var(--dark);}
+.val-ds{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.6;}
+.align-b{background:linear-gradient(135deg,var(--blue),var(--purple));border-radius:12px;padding:18px 22px;}
+.align-ttl{font-size:10px;letter-spacing:3px;color:rgba(255,255,255,.6);font-weight:700;margin-bottom:12px;}
+.align-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.align-i{background:rgba(255,255,255,.1);border-radius:8px;padding:10px 12px;display:flex;gap:8px;align-items:flex-start;font-size:12px;color:rgba(255,255,255,.88);line-height:1.6;}
+.al-d{width:6px;height:6px;border-radius:50%;background:var(--lp);margin-top:6px;flex-shrink:0;}
+
+/* S3 GAME - CROSSWORD STYLE */
+#s3{background:var(--bg);}
+.game-layout{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start;max-width:860px;margin:0 auto;padding:24px 28px 44px;}
+.crossword-wrap{direction:ltr;}
+.crossword-grid{display:grid;grid-template-columns:repeat(10,36px);grid-template-rows:repeat(10,36px);gap:2px;background:var(--dark);padding:2px;border-radius:6px;}
+.cx{width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;font-family:'Cairo',sans-serif;position:relative;border-radius:2px;transition:background .3s,color .3s;}
+.cx-blocked{background:#444;}
+.cx-open{background:#fff;color:var(--dark);}
+.cx-active{background:#b8d4f0;color:var(--dark);}
+.cx-correct{background:var(--blue);color:#fff;}
+.cx-num{position:absolute;top:2px;right:3px;font-size:8px;font-weight:700;color:var(--blue);line-height:1;}
+.cx-open .cx-num{color:var(--blue);}
+.cx-correct .cx-num{color:var(--lp);}
+.col-labels{display:grid;grid-template-columns:repeat(10,36px);gap:2px;padding:0 2px 3px;direction:ltr;}
+.col-lbl{width:36px;text-align:center;font-size:10px;font-weight:700;color:var(--muted);}
+.row-labels{display:flex;flex-direction:column;gap:2px;padding:2px 0 2px 4px;direction:rtl;}
+.row-lbl{height:36px;display:flex;align-items:center;font-size:10px;font-weight:700;color:var(--muted);justify-content:flex-end;padding-right:4px;}
+.cw-outer{direction:ltr;}
+.cw-inner{display:flex;gap:4px;}
+.cw-rows{display:flex;gap:0;}
+
+.game-questions{direction:rtl;}
+.game-q-title{font-size:11px;letter-spacing:2px;color:var(--blue);font-weight:700;margin-bottom:14px;text-transform:uppercase;}
+.gq{background:#fff;border-radius:10px;padding:14px 16px;margin-bottom:10px;border:1px solid var(--lav);transition:border-color .3s;}
+.gq.gok{border-color:#16A34A;background:#f0fdf4;}
+.gq.gno{border-color:#DC2626;background:#fef2f2;}
+.gq-num{font-size:9px;letter-spacing:2px;color:var(--blue);font-weight:700;margin-bottom:5px;}
+.gq-txt{font-size:12px;font-weight:700;color:var(--dark);margin-bottom:10px;line-height:1.5;}
+.gq-boxes{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;direction:rtl;}
+.gq-box{width:32px;height:32px;border:2px solid var(--lav);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:var(--dark);background:var(--bg);transition:all .2s;cursor:pointer;}
+.gq-box.filled{background:#dbeafe;border-color:var(--blue);}
+.gq-box.correct{background:var(--blue);color:#fff;border-color:var(--blue);}
+.gq-box.wrong{background:#fee2e2;border-color:#DC2626;}
+.gq-acts{display:flex;gap:7px;}
+.btn-ck{background:var(--blue);color:#fff;border:none;border-radius:7px;padding:7px 16px;font-size:12px;font-weight:700;font-family:'Cairo',sans-serif;cursor:pointer;}
+.btn-ck:hover{background:var(--purple);}
+.btn-hn{background:transparent;color:var(--blue);border:1.5px solid var(--blue);border-radius:7px;padding:6px 12px;font-size:12px;font-weight:700;font-family:'Cairo',sans-serif;cursor:pointer;}
+.gq-fb{font-size:12px;font-weight:700;margin-top:7px;display:none;}
+.gq-fb.show{display:block;}
+.gq-fb.ok{color:#16A34A;}.gq-fb.no{color:#DC2626;}
+.hint-t{font-size:11px;color:var(--muted);background:var(--bg);border-radius:5px;padding:6px 10px;margin-top:6px;display:none;}
+.hint-t.show{display:block;}
+.score-box{background:var(--navy);border-radius:12px;padding:24px;text-align:center;margin-top:16px;display:none;}
+.score-box.show{display:block;}
+.sc-n{font-size:48px;font-weight:900;color:var(--blue);}
+.sc-l{font-size:12px;color:rgba(255,255,255,.5);margin-top:4px;}
+.sc-m{font-size:15px;font-weight:700;color:#fff;margin-top:10px;}
+.btn-sc{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;border:none;border-radius:8px;padding:10px 22px;font-size:13px;font-weight:700;font-family:'Cairo',sans-serif;cursor:pointer;margin-top:12px;display:none;}
+
+/* S4 NUMBERS */
+#s4{background:#fff;}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;}
+.st{background:var(--bg);border-radius:10px;padding:18px 14px;text-align:center;border-top:3px solid var(--blue);transition:transform .2s;position:relative;overflow:hidden;}
+.st:hover{transform:translateY(-3px);}
+.st.gld{border-top-color:#B8860B;}
+.st-badge{position:absolute;top:8px;left:10px;font-size:9px;background:#f59e0b;color:#fff;padding:2px 8px;border-radius:20px;font-weight:700;}
+.st-v{font-size:clamp(22px,3.5vw,36px);font-weight:900;color:var(--blue);display:block;line-height:1;}
+.st-v.gld{color:#7A5E1A;}
+.st-unit{font-size:12px;color:var(--muted);display:block;margin-top:3px;}
+.st-l{font-size:11px;color:var(--muted);margin-top:6px;display:block;line-height:1.4;}
+.st-c{font-size:12px;font-weight:700;color:#16A34A;margin-top:5px;display:block;}
+.stat-amount{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;}
+.riyal-badge{display:inline-flex;align-items:center;gap:4px;background:rgba(41,58,224,.1);border-radius:6px;padding:3px 8px;margin-top:6px;}
+.riyal-badge img{height:14px;}
+.riyal-badge span{font-size:11px;color:var(--blue);font-weight:700;}
+.bars2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+.bar-c{background:var(--bg);border-radius:10px;padding:14px 16px;}
+.bar-l{font-size:13px;font-weight:700;color:var(--dark);margin-bottom:8px;}
+.bar-t{background:rgba(41,58,224,.1);border-radius:20px;height:7px;overflow:hidden;}
+.bar-f{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--blue),var(--purple));transition:width 1.6s ease;}
+.bar-m{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:5px;}
+.scf-b{background:linear-gradient(135deg,var(--navy),#1a2a6c);border-radius:10px;padding:18px 22px;}
+.scf-lbl{font-size:9px;letter-spacing:3px;color:var(--lp);font-weight:700;margin-bottom:14px;}
+.scf4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.scf-i{text-align:center;}
+.scf-v{font-size:clamp(16px,2.5vw,24px);font-weight:900;color:var(--blue);display:block;}
+.scf-s{font-size:10px;color:rgba(255,255,255,.4);margin-top:3px;line-height:1.4;}
+.scf-r{display:flex;align-items:center;justify-content:center;gap:3px;}
+.scf-r img{height:12px;filter:brightness(0) saturate(100%) invert(33%) sepia(96%) saturate(744%) hue-rotate(207deg) brightness(96%) contrast(97%);}
+
+/* S5 وش جديد */
+#s5{background:var(--bg);}
+.acc-item{background:#fff;border-radius:10px;margin-bottom:9px;border:1px solid var(--lav);overflow:hidden;}
+.acc-hd{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;cursor:pointer;transition:background .2s;}
+.acc-hd:hover{background:var(--bg);}
+.acc-hd.open{background:var(--navy);}
+.acc-t{font-size:14px;font-weight:700;color:var(--dark);display:flex;gap:10px;align-items:center;}
+.acc-hd.open .acc-t{color:#fff;}
+.acc-arr{font-size:16px;color:var(--blue);transition:transform .3s;font-weight:700;}
+.acc-hd.open .acc-arr{transform:rotate(180deg);color:var(--lp);}
+.acc-bd{display:none;padding:14px 18px;border-top:1px solid var(--lav);}
+.acc-bd.open{display:block;animation:fade .25s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.acc-g{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.acc-r{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--dark);line-height:1.55;}
+.ad{width:5px;height:5px;border-radius:50%;background:var(--blue);margin-top:7px;flex-shrink:0;}
+
+/* S6 وش نجهّز */
+#s6{background:#fff;}
+.rm-hi{background:var(--navy);border-radius:12px;padding:16px 20px;margin-bottom:18px;display:flex;gap:14px;align-items:center;}
+.rh-ic{font-size:30px;}
+.rh-l{font-size:9px;letter-spacing:2px;color:var(--lp);font-weight:700;margin-bottom:4px;}
+.rh-t{font-size:15px;font-weight:700;color:#fff;line-height:1.35;}
+.rh-s{font-size:12px;color:rgba(255,255,255,.4);margin-top:3px;}
+.rm-g{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.rm-col{background:var(--bg);border-radius:10px;padding:14px 18px;}
+.rm-t{font-size:10px;letter-spacing:2px;color:var(--blue);font-weight:700;margin-bottom:11px;}
+.rm-items{display:flex;flex-direction:column;gap:6px;}
+.rm-i{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--dark);line-height:1.6;background:#fff;border-radius:0 6px 6px 0;padding:7px 10px;border-right:2px solid var(--lav);}
+.rm-d{width:5px;height:5px;border-radius:50%;background:var(--blue);margin-top:7px;flex-shrink:0;}
+
+/* S7 شراكات */
+#s7{background:var(--bg);}
+.p-tabs{display:flex;gap:0;border-bottom:2px solid var(--lav);margin-bottom:16px;flex-wrap:wrap;}
+.ptb{padding:9px 14px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .25s;font-family:'Cairo',sans-serif;white-space:nowrap;background:none;border-top:none;border-left:none;border-right:none;}
+.ptb.act{color:var(--blue);border-bottom-color:var(--blue);}
+.ppnl{display:none;}
+.ppnl.act{display:block;}
+.p-g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.p-c{background:#fff;border-radius:10px;padding:14px;border:1px solid var(--lav);}
+.p-logo{width:38px;height:38px;border-radius:7px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--blue);margin-bottom:9px;border:1px solid var(--lav);}
+.p-nm{font-size:13px;font-weight:700;color:var(--dark);margin-bottom:2px;}
+.p-tp{font-size:9px;letter-spacing:1px;color:var(--blue);margin-bottom:6px;text-transform:uppercase;}
+.p-ds{font-size:11px;color:var(--muted);line-height:1.55;margin-bottom:7px;}
+.t-wrap{overflow-x:auto;}
+.ptbl{width:100%;border-collapse:collapse;font-size:11px;}
+.ptbl th{background:var(--navy);color:var(--lp);padding:9px 12px;text-align:right;font-weight:700;}
+.ptbl td{padding:8px 12px;border-bottom:1px solid var(--lav);color:var(--dark);text-align:right;vertical-align:middle;}
+.ptbl tr:last-child td{border-bottom:none;}
+
+/* S8 منّا وفينا */
+#s8{background:#fff;}
+.ppl-ban{background:var(--navy);border-radius:12px;padding:16px 20px;margin-bottom:16px;display:flex;gap:14px;align-items:center;}
+.pb-n{font-size:44px;font-weight:900;color:var(--blue);}
+.pb-t{font-size:13px;color:rgba(255,255,255,.7);line-height:1.7;}
+.pb-t strong{color:var(--lp);}
+.sub-t{font-size:10px;letter-spacing:2px;color:var(--blue);font-weight:700;margin-bottom:12px;text-transform:uppercase;}
+.j-g{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:18px;}
+.jc{background:var(--bg);border-radius:10px;padding:12px;border:1px solid var(--lav);transition:box-shadow .2s;}
+.jc:hover{box-shadow:0 4px 12px rgba(41,58,224,.1);}
+.j-av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;margin-bottom:8px;}
+.av1{background:#dbeafe;color:#1d4ed8;}.av2{background:#d1fae5;color:#065f46;}
+.av3{background:#ede9fe;color:#5b21b6;}.av4{background:#fef3c7;color:#92400e;}
+.av5{background:#fce7f3;color:#9d174d;}.av6{background:#e0f2fe;color:#0369a1;}
+.av7{background:#dcfce7;color:#15803d;}.av8{background:#fff7ed;color:#9a3412;}
+.j-nm{font-size:12px;font-weight:700;color:var(--dark);}
+.j-rl{font-size:10px;color:var(--muted);margin-top:2px;line-height:1.4;}
+
+/* S9 انقلوا عن */
+#s9{background:var(--bg);}
+.quote-pg{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 28px;}
+.q-sec-t{font-size:22px;letter-spacing:2px;color:var(--dark);font-weight:900;margin-bottom:28px;}
+.quote-c{background:#fff;border-radius:16px;padding:36px 40px;max-width:700px;width:100%;position:relative;border:1px solid var(--lav);box-shadow:0 16px 50px rgba(41,58,224,.08);}
+.q-mark{font-size:90px;color:var(--blue);opacity:.08;position:absolute;top:-16px;right:22px;line-height:1;}
+.q-name-block{margin-bottom:20px;}
+.q-name{font-size:22px;font-weight:900;color:var(--dark);}
+.q-pos{font-size:13px;color:var(--blue);font-weight:600;margin-top:3px;}
+.q-txt{font-size:clamp(14px,2vw,17px);font-weight:500;color:var(--dark);line-height:1.8;font-style:italic;position:relative;z-index:1;margin-bottom:22px;}
+.q-div{width:40px;height:2px;background:linear-gradient(90deg,var(--blue),var(--purple));border-radius:1px;margin-bottom:18px;}
+.q-auth{display:flex;gap:13px;align-items:center;}
+.q-av{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--purple));display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#fff;flex-shrink:0;}
+
+/* S10 CLOSING */
+#s10{background:linear-gradient(145deg,#0a1535 0%,#1a2a6c 40%,var(--blue) 75%,var(--purple) 100%);}
+.cl-pg{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;position:relative;overflow:hidden;}
+.cl-c{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.06);pointer-events:none;}
+.cl-c:nth-child(1){width:650px;height:650px;top:-180px;right:-180px;}
+.cl-c:nth-child(2){width:450px;height:450px;bottom:-120px;left:-120px;}
+.cl-inn{position:relative;z-index:2;}
+.cl-logo{height:60px;margin-bottom:32px;}
+.cl-star{font-size:40px;margin-bottom:16px;opacity:.5;}
+.cl-main{font-size:clamp(48px,9vw,96px);font-weight:900;color:#fff;line-height:1;letter-spacing:-2px;margin-bottom:12px;}
+.cl-main span{color:var(--lp);}
+.cl-sep{width:56px;height:2px;background:linear-gradient(90deg,var(--lp),var(--blue));margin:0 auto 32px;border-radius:1px;}
+.cl-sub{font-size:clamp(15px,2.5vw,22px);color:rgba(255,255,255,.45);margin-bottom:36px;letter-spacing:1px;}
+.cl-btn{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;padding:12px 28px;border-radius:28px;font-size:14px;font-weight:700;cursor:pointer;transition:all .3s;font-family:'Cairo',sans-serif;}
+.cl-btn:hover{background:var(--blue);}
+.cl-footer{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-size:10px;color:rgba(255,255,255,.2);letter-spacing:2px;}
+
+@media(max-width:800px){
+  .game-layout{grid-template-columns:1fr;}
+  .crossword-wrap{display:none;}
+  .stats3,.scf4,.vals,.acc-g,.rm-g,.p-g{grid-template-columns:1fr 1fr;}
+  .bars2,.align-g{grid-template-columns:1fr;}
+  .body-wrap{padding-left:16px;padding-right:16px;}
+  .j-g{grid-template-columns:repeat(3,1fr);}
+}
+@media(max-width:480px){
+  .stats3{grid-template-columns:1fr 1fr;}
+  .p-g{grid-template-columns:1fr 1fr;}
+  .vals{grid-template-columns:1fr;}
+  .rm-g{grid-template-columns:1fr;}
+  .j-g{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+<div id="dots"></div>
+<div id="arrs">
+  <button class="arr-btn" id="ap" onclick="go(-1)">↑</button>
+  <button class="arr-btn" id="an" onclick="go(1)">↓</button>
+</div>
+<div id="lbl"></div>
+
+<!-- S1: COVER -->
+<div class="sec act" id="s1">
+  <div class="cov">
+    <div class="cov-c"></div><div class="cov-c"></div>
+    <div class="cov-grid"></div>
+    <div class="cov-inner">
+      <img class="cov-logo" src="data:image/png;base64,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" alt="منافع">
+      <div class="cov-logo-sub">MANAFA · منصة التمويل المبتكرة</div>
+      <div class="cov-sep"></div>
+      <div class="cov-title">نشرة <span>شهر في</span> منافع</div>
+      <div class="cov-tag">نشارككم أبرز ما تحقق، وما نعمل عليه، ومن يصنعون الفرق معنا.</div>
+      <div class="cov-badge">إبريل 2025 · العدد الأول</div>
+      <div class="cov-cta" onclick="go(1)">اكتشف العدد ↓</div>
+    </div>
+  </div>
+</div>
+
+<!-- S2: من نحن -->
+<div class="sec" id="s2">
+  <div class="hdr gradient">
+    <div class="eye">القسم الأول</div>
+    <div class="pg-ttl">من نحن؟</div>
+    <div class="hdr-sub">هويتنا وقيمنا التي نبني عليها كل شيء</div>
+  </div>
+  <div class="body-wrap">
+    <div class="miss-c">
+      <div class="mc-lbl">رسالتنا</div>
+      <div class="mc-txt">تقديم حلول تقنية مبتكرة تساهم في تطوير الأعمال وتنمية الثروات.</div>
+    </div>
+    <div class="vis-c">
+      <div class="mc-lbl" style="color:var(--blue);">رؤيتنا</div>
+      <div style="font-size:19px;font-weight:700;color:var(--dark);line-height:1.55;">أن نكون شريكًا للنمو.</div>
+    </div>
+    <div style="font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:700;margin-bottom:12px;text-transform:uppercase;">قيمنا الثلاث</div>
+    <div class="vals">
+      <div class="val"><div class="val-ic">🤝</div><div class="val-nm">الالتزام</div><div class="val-ds">ننجز ما نعد به دائمًا وبالوقت المناسب</div></div>
+      <div class="val"><div class="val-ic">⭐</div><div class="val-nm">الجودة</div><div class="val-ds">لا نقبل بأقل من الأفضل في كل ما نقدمه</div></div>
+      <div class="val"><div class="val-ic">🔒</div><div class="val-nm">الثقة</div><div class="val-ds">نبني علاقات راسخة على الشفافية والمصداقية</div></div>
+    </div>
+    <div class="align-b">
+      <div class="align-ttl">كيف تجلّت قيمنا في إبريل؟</div>
+      <div class="align-g">
+        <div class="align-i"><div class="al-d"></div>287 مليون ريال في 22 عرضًا — تطوير أعمال بأثر حقيقي</div>
+        <div class="align-i"><div class="al-d"></div>120.5 مليون ريال إعادة تمويل — الأعلى في التاريخ — هذا معنى شريك النمو</div>
+        <div class="align-i"><div class="al-d"></div>المركز الأول في بوابة تمويل المنشآت — دليل ملموس على الجودة</div>
+        <div class="align-i"><div class="al-d"></div>21 موظفًا ومتدربًا جديدًا — الناس ركيزة كل نجاح</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S3: GAME -->
+<div class="sec" id="s3">
+  <div class="hdr blue">
+    <div class="eye">القسم الثاني</div>
+    <div class="pg-ttl">لعبة الكلمات المتقطعة 🎮</div>
+    <div style="display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:rgba(255,255,255,.9);font-size:13px;padding:6px 18px;border-radius:20px;margin-top:10px;">بتلاقي الجواب بين الصفحات والسطور الجاية</div>
+  </div>
+  <div class="game-layout">
+    <div class="crossword-wrap" id="cw-wrap"></div>
+    <div class="game-questions" id="gqs"></div>
+  </div>
+  <div style="max-width:860px;margin:0 auto;padding:0 28px 28px;">
+    <button class="btn-sc" id="bsc" onclick="shsc()">عرض نتيجتي النهائية 🏆</button>
+    <div class="score-box" id="sw">
+      <div class="sc-n" id="sn">0/5</div>
+      <div class="sc-l">إجاباتك الصحيحة</div>
+      <div class="sc-m" id="sm"></div>
+    </div>
+  </div>
+</div>
+
+<!-- S4: NUMBERS -->
+<div class="sec" id="s4">
+  <div class="hdr navy">
+    <div class="eye">القسم الثالث</div>
+    <div class="pg-ttl">بالأرقام… وين وصلنا؟</div>
+    <div class="hdr-sub">كل رقم هنا يحكي قصة إنجاز</div>
+  </div>
+  <div class="body-wrap">
+    <div class="stats3">
+      <div class="st">
+        <span class="st-v" data-t="287">0</span>
+        <div style="font-size:12px;font-weight:700;color:var(--blue);margin-top:4px;">287 مليون ريال</div>
+        <span class="st-l">إجمالي قيمة العروض المالية الجديدة</span>
+        <span class="st-c">22 عرضًا ماليًا جديدًا</span>
+      </div>
+      <div class="st gld">
+        <div class="st-badge">⭐ رقم قياسي</div>
+        <span class="st-v gld" data-t="1205" data-d="10">0</span>
+        <div style="font-size:12px;font-weight:700;color:var(--blue);margin-top:4px;">120.5 مليون ريال</div>
+        <span class="st-l">إعادة التمويل · الأعلى منذ التأسيس</span>
+        <span class="st-c">1–29 إبريل 2025</span>
+      </div>
+      <div class="st">
+        <span class="st-v" data-t="70">0</span><span style="font-size:18px;font-weight:900;color:var(--blue);">+</span>
+        <span class="st-l">طلبًا ائتمانيًا تم تقييمه بنجاح</span>
+        <span class="st-c">خلال شهر إبريل</span>
+      </div>
+      <div class="st">
+        <span class="st-v" data-t="21">0</span>
+        <span class="st-l">موظفًا ومتدربًا جديدًا انضموا للفريق</span>
+        <span class="st-c">يناير–إبريل 2025</span>
+      </div>
+      <div class="st">
+        <span class="st-v" data-t="40">0</span>
+        <span class="st-l">NPS رضا المستثمرين · المستهدف 45</span>
+        <span class="st-c">أول استبيان يُطلق في منافع</span>
+      </div>
+      <div class="st">
+        <span class="st-v" data-t="37">0</span>
+        <span class="st-l">موردًا ضمن تمويل سلاسل الإمداد أرامكو</span>
+        <span class="st-c">إجمالي يتجاوز 500 مليون ريال</span>
+      </div>
+    </div>
+    <div class="bars2">
+      <div class="bar-c"><div class="bar-l">حملة خصومات إعادة التمويل SME</div><div class="bar-t"><div class="bar-f" style="width:0" data-w="78"></div></div><div class="bar-m"><span>14 شركة · 17.3 مليون ريال</span><span>78%</span></div></div>
+      <div class="bar-c"><div class="bar-l">برنامج بنك المنشآت — الانضمام</div><div class="bar-t"><div class="bar-f" style="width:0" data-w="60"></div></div><div class="bar-m"><span>9 شركات · 6 مليون ريال</span><span>60%</span></div></div>
+      <div class="bar-c"><div class="bar-l">نظام التصميم · واجهة المستثمر</div><div class="bar-t"><div class="bar-f" style="width:0" data-w="50"></div></div><div class="bar-m"><span>50% مكتمل</span><span>المقترض: 20%</span></div></div>
+      <div class="bar-c"><div class="bar-l">حصة المنشآت من إعادة التمويل</div><div class="bar-t"><div class="bar-f" style="width:0" data-w="28"></div></div><div class="bar-m"><span>33.7 مليون ريال</span><span>28%</span></div></div>
+    </div>
+    <div class="scf-b">
+      <div class="scf-lbl">تمويل سلاسل الإمداد · إبريل 2025</div>
+      <div class="scf4">
+        <div class="scf-i"><div class="scf-r"><span class="scf-v" style="display:inline;">47.6 مليون</span></div><span class="scf-s">أرامكو · إبريل</span></div>
+        <div class="scf-i"><div class="scf-r"><span class="scf-v" style="display:inline;">500 مليون+</span></div><span class="scf-s">إجمالي أرامكو · 37 موردًا</span></div>
+        <div class="scf-i"><div class="scf-r"><span class="scf-v" style="display:inline;">24.3 مليون</span></div><span class="scf-s">الكهرباء · إبريل</span></div>
+        <div class="scf-i"><div class="scf-r"><span class="scf-v" style="display:inline;">50 مليون+</span></div><span class="scf-s">إجمالي الكهرباء · 7 موردين</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S5: وش جديد -->
+<div class="sec" id="s5">
+  <div class="hdr gradient">
+    <div class="eye">القسم الرابع</div>
+    <div class="pg-ttl">وش جديد الشهر؟</div>
+    <div class="hdr-sub">إنجازات إبريل 2025 — افتح القسم اللي يهمك</div>
+  </div>
+  <div class="body-wrap" id="acc-wrap"></div>
+</div>
+
+<!-- S6: وش نجهّز -->
+<div class="sec" id="s6">
+  <div class="hdr purple">
+    <div class="eye">القسم الخامس</div>
+    <div class="pg-ttl">وش نجهّز؟</div>
+    <div class="hdr-sub">ما يحدث خلف الكواليس — مشاريعنا القادمة</div>
+  </div>
+  <div class="body-wrap">
+    <div class="rm-hi">
+      <div class="rh-ic">⭐</div>
+      <div><div class="rh-l">أبرز مشروع استراتيجي</div><div class="rh-t">إنهاء صفقة التوريق مع Citi Bank</div><div class="rh-s">ستفتح هذه الصفقة آفاقًا جديدة لتمويل محفظة منافع وتعزيز نموها</div></div>
+    </div>
+    <div class="rm-g">
+      <div class="rm-col"><div class="rm-t">💰 المنتجات والتمويل</div><div class="rm-items"><div class="rm-i"><div class="rm-d"></div>تطوير منتج تمويل الأصول الرأسمالية CapEx</div><div class="rm-i"><div class="rm-d"></div>بناء استراتيجية حزمة منتجات الأعمال</div><div class="rm-i"><div class="rm-d"></div>تطوير خاصية الاستثمار التلقائي</div><div class="rm-i"><div class="rm-d"></div>دراسة استقطاب المستثمرين المؤسسيين</div><div class="rm-i"><div class="rm-d"></div>لوحة التحكم للتعثر والتأخر في السداد</div><div class="rm-i"><div class="rm-d"></div>بناء نموذج تقييم مخاطر المنشآت</div></div></div>
+      <div class="rm-col"><div class="rm-t">🔗 تمويل سلاسل الإمداد</div><div class="rm-items"><div class="rm-i"><div class="rm-d"></div>تطوير منصة العمليات لتمويل سلاسل الإمداد</div><div class="rm-i"><div class="rm-d"></div>تطوير منصة إدارة الفواتير</div><div class="rm-i"><div class="rm-d"></div>تطوير منصة إدارة الممولين</div><div class="rm-i"><div class="rm-d"></div>خطة تسويق SCF — أكثر من 60 محتوى</div><div class="rm-i"><div class="rm-d"></div>تصوير فيديو رئيسي مع الرئيس التنفيذي</div></div></div>
+      <div class="rm-col"><div class="rm-t">💻 التقنية والتحول الرقمي</div><div class="rm-items"><div class="rm-i"><div class="rm-d"></div>تكامل بوابة الدفع Moyasar</div><div class="rm-i"><div class="rm-d"></div>تحديث Checkout SDK</div><div class="rm-i"><div class="rm-d"></div>الربط مع Microsoft Clarity</div><div class="rm-i"><div class="rm-d"></div>تحسين تصميم الموقع — تجربة تفاعلية</div><div class="rm-i"><div class="rm-d"></div>بناء متتبع للفعاليات</div></div></div>
+      <div class="rm-col"><div class="rm-t">🤝 الشراكات والحوكمة</div><div class="rm-items"><div class="rm-i"><div class="rm-d"></div>تفعيل الشراكة مع Taleed</div><div class="rm-i"><div class="rm-d"></div>توقيع مذكرة تفاهم مع Lean والإعلان</div><div class="rm-i"><div class="rm-d"></div>برنامج إدارة استمرارية الأعمال</div><div class="rm-i"><div class="rm-d"></div>إنهاء Innovation Champion Q1</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- S7: شراكات -->
+<div class="sec" id="s7">
+  <div class="hdr navy">
+    <div class="eye">القسم السادس</div>
+    <div class="pg-ttl">مع مين شراكتنا؟</div>
+    <div class="hdr-sub">شبكة علاقات منافع تتوسع شهرًا بعد شهر</div>
+  </div>
+  <div class="body-wrap">
+    <div class="p-tabs">
+      <button class="ptb act" onclick="swPT(this,'ppa')">الاستراتيجية والتمويلية</button>
+      <button class="ptb" onclick="swPT(this,'ppb')">سلاسل الإمداد</button>
+      <button class="ptb" onclick="swPT(this,'ppc')">التمويل المدمج</button>
+    </div>
+    <div class="ppnl act" id="ppa">
+      <div class="p-g">
+        <div class="p-c"><div class="p-logo">SDB</div><div class="p-nm">بنك التنمية الاجتماعية</div><div class="p-tp">شراكة استراتيجية</div><div class="p-ds">مراجعة نهائية لدى فريق المخاطر</div><span class="badge b-rev">مراجعة نهائية</span></div>
+        <div class="p-c"><div class="p-logo">GIB</div><div class="p-nm">بنك الخليج الدولي</div><div class="p-tp">شراكة محتملة</div><div class="p-ds">البيانات المطلوبة مشاركة وقيد المراجعة</div><span class="badge b-std">قيد الدراسة</span></div>
+        <div class="p-c"><div class="p-logo">SME</div><div class="p-nm">بنك المنشآت الصغيرة</div><div class="p-tp">شراكة نشطة</div><div class="p-ds">36 مليون ريال مُسجَّل خلال إبريل</div><span class="badge b-act">مفعّلة</span></div>
+        <div class="p-c"><div class="p-logo">مدد</div><div class="p-nm">مدد</div><div class="p-tp">تمويل الرواتب</div><div class="p-ds">7.3 مليون ريال تمويل رواتب في إبريل</div><span class="badge b-act">مفعّلة</span></div>
+        <div class="p-c"><div class="p-logo">Lean</div><div class="p-nm">Lean</div><div class="p-tp">تمويل مدمج</div><div class="p-ds">توقيع مذكرة تفاهم لحلول التمويل المدمج</div><span class="badge b-new">جديد · موقّع</span></div>
+        <div class="p-c"><div class="p-logo">Ins</div><div class="p-nm">مزودو التأمين</div><div class="p-tp">دعم CapEx</div><div class="p-ds">بحث فرص دعم تمويل الأصول الرأسمالية</div><span class="badge b-std">قيد الدراسة</span></div>
+      </div>
+    </div>
+    <div class="ppnl" id="ppb">
+      <div class="t-wrap">
+        <table class="ptbl">
+          <thead><tr><th>#</th><th>الممول</th><th>النوع</th><th>الحالة</th><th>ملاحظات</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><strong>SIDF</strong></td><td>صندوق حكومي</td><td><span class="badge b-act">مفعّل</span></td><td>ممول رئيسي — تحسين المؤشرات جارٍ</td></tr>
+            <tr><td>2</td><td><strong>SNB</strong></td><td>بنك محلي</td><td><span class="badge b-act">مفعّل</span></td><td>حسابات منفصلة للتمويل والتسوية</td></tr>
+            <tr><td>3</td><td><strong>SAB</strong></td><td>بنك محلي</td><td><span class="badge b-act">مفعّل</span></td><td>تسليم ملفات التمويل والتسوية</td></tr>
+            <tr><td>4</td><td><strong>JPM</strong></td><td>بنك دولي</td><td><span class="badge b-act">مفعّل</span></td><td>تحسينات ملفات التسوية جارية</td></tr>
+            <tr><td>5</td><td><strong>BNPP</strong></td><td>بنك دولي</td><td><span class="badge b-int">قيد الربط</span></td><td>استلام الملاحظات</td></tr>
+            <tr><td>6</td><td><strong>SMBC</strong></td><td>بنك دولي</td><td><span class="badge b-int">قيد الربط</span></td><td>استكمال متطلبات KYC</td></tr>
+            <tr><td>7</td><td><strong>ARB</strong></td><td>بنك محلي</td><td><span class="badge b-int">قيد الربط</span></td><td>اختبار B2B API — إعداد الإنتاج</td></tr>
+            <tr><td>8</td><td><strong>SCB</strong></td><td>بنك دولي</td><td><span class="badge b-int">قيد الربط</span></td><td>جدولة اختبار قبول المستخدم</td></tr>
+            <tr><td>9</td><td><strong>Riyadh Bank</strong></td><td>بنك محلي</td><td><span class="badge b-std">أولي</span></td><td>استئناف النقاشات</td></tr>
+            <tr><td>10+</td><td><strong>BSF · Mizuho · ADCB · FAB · ANB · Aljazira · Alinma · MUFG</strong></td><td>—</td><td><span class="badge b-sus">معلّق</span></td><td>بانتظار قرارات الأعمال</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="ppnl" id="ppc">
+      <div class="p-g">
+        <div class="p-c"><div class="p-logo">مدد</div><div class="p-nm">مدد — الرواتب</div><div class="p-tp">مفعّل</div><div class="p-ds">ربط API لتحديث حالات الطلبات</div><span class="badge b-act">مفعّلة</span></div>
+        <div class="p-c"><div class="p-logo">Lean</div><div class="p-nm">Lean / صحة</div><div class="p-tp">تمويل الفواتير</div><div class="p-ds">تمكين الجهات الصحية من طلب التمويل</div><span class="badge b-new">جديد — موقّع</span></div>
+        <div class="p-c"><div class="p-logo">علم</div><div class="p-nm">علم + نسك</div><div class="p-tp">الذمم المدينة</div><div class="p-ds">تمويل مقدمي نسك من ذمم وزارة الحج</div><span class="badge b-std">قيد الدراسة</span></div>
+        <div class="p-c"><div class="p-logo">فسح</div><div class="p-nm">علم / فسح</div><div class="p-tp">أوامر الشراء</div><div class="p-ds">تمويل فواتير الجمارك للمستوردين</div><span class="badge b-std">قيد الدراسة</span></div>
+        <div class="p-c"><div class="p-logo">NHC</div><div class="p-nm">الوطنية للإسكان</div><div class="p-tp">ضمان + أوامر</div><div class="p-ds">تمويل المقاولين عبر SupplyPro</div><span class="badge b-std">قيد الدراسة</span></div>
+        <div class="p-c"><div class="p-logo">كاس</div><div class="p-nm">كاسبانا</div><div class="p-tp">إمداد عكسي</div><div class="p-ds">ربط ERP الموردين — تمويل وتسوية</div><span class="badge b-std">قيد الدراسة</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- S8: منّا وفينا -->
+<div class="sec" id="s8">
+  <div class="hdr blue">
+    <div class="eye">القسم السابع</div>
+    <div class="pg-ttl">منّا وفينا</div>
+    <div class="hdr-sub">وجوه جديدة تنضم لرحلتنا</div>
+  </div>
+  <div class="body-wrap">
+    <div class="ppl-ban">
+      <div class="pb-n">30</div>
+      <div class="pb-t"><strong>موظفًا ومتدربًا جديدًا</strong> انضموا لمنافع. كل واحد منهم يضيف لرحلتنا.</div>
+    </div>
+    <div class="sub-t">الموظفون والمتدربون الجدد</div>
+    <div class="j-g" id="jg"></div>
+  </div>
+</div>
+
+<!-- S9: انقلوا عن -->
+<div class="sec" id="s9">
+  <div class="quote-pg">
+    <div class="q-sec-t">انقلوا عن…</div>
+    <div class="quote-c">
+      <div class="q-mark">"</div>
+      <div class="q-name-block">
+        <div class="q-name">لمى العبدالعال</div>
+        <div class="q-pos">اخصائي العمليات – فريق سلاسل الإمداد</div>
+      </div>
+      <div class="q-div"></div>
+      <div class="q-txt">"ستة أشهر مرّت وأنا أتعلم كل يوم شيء جديد، بالرغم أني جئت بحقيبة مليئة بثلاث سنوات من التجارب!<br><br>أكبر درس اكتشفته في منافع هو أن القوة الحقيقية لأي فريق ليست في حجمه أو في عمره أو سنين خبرات أفراده، بل في ما يحمله أفراده من معرفة وشغف وكفاءة. ومن هنا يبدأ الفرق في منافع ."</div>
+    </div>
+  </div>
+</div>
+
+<!-- S10: CLOSING -->
+<div class="sec" id="s10">
+  <div class="cl-pg">
+    <div class="cl-c"></div><div class="cl-c"></div>
+    <div class="cl-inn">
+      <img class="cl-logo" src="data:image/png;base64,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" alt="منافع">
+      <div class="cl-star">✦</div>
+      <div class="cl-main">شريك <span>النمو</span></div>
+      <div class="cl-sep"></div>
+      <div class="cl-sub">انتظرونا الشهر الجاي</div>
+      <button class="cl-btn" onclick="goTo(0)">العودة للبداية ↑</button>
+    </div>
+    <div class="cl-footer">نشرة شهر في منافع · إبريل 2025 · للاستخدام الداخلي فقط</div>
+  </div>
+</div>
+
+<script>
+var T=10,C=0,BUSY=false;
+var NAMES=['الغلاف','من نحن؟','اللعبة','الأرقام','وش جديد؟','وش نجهّز؟','الشراكات','منّا وفينا','انقلوا عن','الختام'];
+var LIGHT=[1,3,5,7,8];
+
+function mkDots(){
+  var d=document.getElementById('dots');
+  for(var i=0;i<T;i++){
+    var el=document.createElement('div');
+    el.className='dot';el.title=NAMES[i];
+    (function(idx){el.onclick=function(){goTo(idx);};})(i);
+    d.appendChild(el);
+  }
+}
+function updNav(){
+  var light=LIGHT.indexOf(C)!==-1;
+  document.querySelectorAll('.dot').forEach(function(d,i){d.className='dot'+(light?' dk':'')+(i===C?' act':'');});
+  var ap=document.getElementById('ap'),an=document.getElementById('an'),lbl=document.getElementById('lbl');
+  [ap,an].forEach(function(b){b.className='arr-btn'+(light?' dk':'');});
+  lbl.className=light?'dk':'';
+  lbl.textContent=NAMES[C]+' · '+(C+1)+' / '+T;
+}
+function goTo(idx){
+  if(BUSY||idx===C||idx<0||idx>=T)return;
+  BUSY=true;
+  var old=document.getElementById('s'+(C+1)),nw=document.getElementById('s'+(idx+1));
+  old.classList.add('exit');nw.classList.add('act');
+  setTimeout(function(){old.classList.remove('act','exit');C=idx;updNav();BUSY=false;if(C===3)animStats();},560);
+}
+function go(d){goTo(C+d);}
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowDown'||e.key==='ArrowLeft')go(1);
+  if(e.key==='ArrowUp'||e.key==='ArrowRight')go(-1);
+});
+var ts=0;
+document.addEventListener('touchstart',function(e){ts=e.touches[0].clientY;});
+document.addEventListener('touchend',function(e){var dy=ts-e.changedTouches[0].clientY;if(Math.abs(dy)>55)go(dy>0?1:-1);});
+
+/* CROSSWORD */
+var QS=[
+  {n:1,q:'صفقة تعمل منافع على إنهائها مع Citi Bank.',a:'التوريق',h:'راجع "وش نجهّز؟"',dir:'across',r:1,c:0},
+  {n:2,q:'منتج تم إطلاق رحلته مباشرة عبر منصة منافع.',a:'الرواتب',h:'راجع "وش جديد؟" — المنتجات الرقمية',dir:'across',r:4,c:0},
+  {n:3,q:'الشهر الذي سجّلت فيه منافع أعلى قيمة شهرية لإعادة التمويل منذ تأسيسها.',a:'أبريل',h:'راجع "بالأرقام"',dir:'across',r:7,c:0},
+  {n:4,q:'مصرف تم تطوير الربط الكامل معه للأعمال B2B لمنتج تمويل سلاسل الإمداد.',a:'الراجحي',h:'راجع "وش جديد؟" — سلاسل الإمداد',dir:'down',r:1,c:0},
+  {n:5,q:'نظام الموارد البشرية الذي تم التحول إليه من Oracle وتشغيله بالكامل.',a:'جسر',h:'راجع "وش جديد؟" — التقنية',dir:'down',r:4,c:6}
+];
+
+/* Grid: 10x10, row 0-9, col 0-9 (col 0 = rightmost in RTL display) */
+/* We store [row][col] = {open, letter, wordNums, correct} */
+var GRID=[];
+for(var r=0;r<10;r++){GRID.push([]);for(var c=0;c<10;c++)GRID[r].push({open:false,letter:'',wn:[],correct:false});}
+
+function setWord(q){
+  var letters=splitAr(q.a);
+  for(var i=0;i<letters.length;i++){
+    var r=q.dir==='across'?q.r:q.r+i;
+    var c=q.dir==='across'?q.c+i:q.c;
+    if(r<10&&c<10){GRID[r][c].open=true;GRID[r][c].letter=letters[i];GRID[r][c].wn.push(q.n);}
+  }
+}
+QS.forEach(setWord);
+/* Mark start cell with number */
+QS.forEach(function(q){if(q.r<10&&q.c<10)GRID[q.r][q.c].startNum=q.n;});
+
+function splitAr(s){var r=[];for(var i=0;i<s.length;i++){if(s[i]!==' ')r.push(s[i]);}return r;}
+function norm(s){return s.trim().replace(/[\u064B-\u065F\u0610-\u061A]/g,'');}
+
+function buildCrossword(){
+  var wrap=document.getElementById('cw-wrap');
+  var html='<div class="cw-outer"><div style="display:flex;gap:0;">';
+  /* row labels on right, grid in middle, col labels on top */
+  
+  /* Build col labels */
+  html+='<div>';
+  html+='<div class="col-labels">';
+  for(var c=0;c<10;c++) html+='<div class="col-lbl">'+(10-c)+'</div>';
+  html+='</div>';
+  
+  /* Grid */
+  html+='<div class="crossword-grid" id="cwg">';
+  for(var r=0;r<10;r++){
+    for(var c=0;c<10;c++){
+      var cell=GRID[r][c];
+      var cls=cell.open?'cx cx-open':'cx cx-blocked';
+      var inner='';
+      if(cell.open&&cell.startNum) inner+='<span class="cx-num">'+cell.startNum+'</span>';
+      if(cell.open&&cell.letter) inner+='<span class="cx-letter" style="display:none">'+cell.letter+'</span>';
+      html+='<div class="'+cls+'" id="cx_'+r+'_'+c+'">'+inner+'</div>';
+    }
+  }
+  html+='</div></div>';
+  
+  /* Row labels */
+  html+='<div class="row-labels">';
+  html+='<div style="height:0;padding-top:2px"></div>'; /* offset for col labels */
+  for(var r2=0;r2<10;r2++) html+='<div class="row-lbl">'+(r2+1)+'</div>';
+  html+='</div>';
+  
+  html+='</div></div>';
+  wrap.innerHTML=html;
+}
+
+var GS_DONE=[false,false,false,false,false];
+var ANS=0,COR=0;
+
+function buildQuestions(){
+  var c=document.getElementById('gqs');
+  var h='<div class="game-q-title">الأسئلة</div>';
+  QS.forEach(function(q,qi){
+    var letters=splitAr(q.a);
+    var boxes=letters.map(function(l,bi){
+      return '<div class="gq-box" id="gb_'+qi+'_'+bi+'" onclick="removeBox('+qi+','+bi+')"></div>';
+    }).join('');
+    var dir=q.dir==='across'?'أفقي':'عمودي';
+    h+='<div class="gq" id="gq'+qi+'">'
+      +'<div class="gq-num">'+q.n+' — '+dir+'</div>'
+      +'<div class="gq-txt">'+q.q+'</div>'
+      +'<div class="gq-boxes" id="gboxes'+qi+'">'+boxes+'</div>'
+      +'<div class="gq-acts">'
+      +'<button class="btn-ck" onclick="chkQ('+qi+')">تحقق ✓</button>'
+      +'<button class="btn-hn" onclick="document.getElementById(\'ht'+qi+'\').classList.toggle(\'show\')">تلميح 💡</button>'
+      +'</div>'
+      +'<div class="gq-fb" id="gfb'+qi+'"></div>'
+      +'<div class="hint-t" id="ht'+qi+'">💡 '+q.h+'</div>'
+      +'</div>';
+  });
+  c.innerHTML=h;
+  
+  /* Add input below each question for typing */
+  QS.forEach(function(q,qi){
+    var inp=document.createElement('input');
+    inp.type='text';inp.placeholder='اكتب الإجابة...';
+    inp.style.cssText='width:100%;border:1.5px solid #E5E7FB;border-radius:7px;padding:8px 12px;font-size:13px;font-family:Cairo,sans-serif;direction:rtl;background:#EEF1F6;color:#1A1A2E;outline:none;margin-top:8px;';
+    inp.id='ginp'+qi;
+    inp.addEventListener('input',function(){fillBoxesFromInput(qi);});
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')chkQ(qi);});
+    document.getElementById('gq'+qi).insertBefore(inp, document.getElementById('gboxes'+qi));
+  });
+}
+
+function fillBoxesFromInput(qi){
+  var inp=document.getElementById('ginp'+qi).value;
+  var letters=splitAr(inp);
+  var ansLen=splitAr(QS[qi].a).length;
+  for(var i=0;i<ansLen;i++){
+    var box=document.getElementById('gb_'+qi+'_'+i);
+    if(i<letters.length){box.textContent=letters[i];box.classList.add('filled');}
+    else{box.textContent='';box.classList.remove('filled');}
+  }
+}
+
+function removeBox(qi,bi){}
+
+function chkQ(qi){
+  if(GS_DONE[qi])return;
+  var inp=document.getElementById('ginp'+qi).value;
+  if(!inp.trim())return;
+  var ok=norm(inp)===norm(QS[qi].a);
+  var fb=document.getElementById('gfb'+qi);
+  var qw=document.getElementById('gq'+qi);
+  ANS++;GS_DONE[qi]=true;
+  fb.className='gq-fb show '+(ok?'ok':'no');
+  if(ok){
+    COR++;qw.classList.add('gok');fb.textContent='✅ صح عليك! لقيتها بين السطور.';
+    /* Color grid cells */
+    var q=QS[qi];var letters=splitAr(q.a);
+    letters.forEach(function(l,i){
+      var r=q.dir==='across'?q.r:q.r+i;
+      var cc=q.dir==='across'?q.c+i:q.c;
+      var el=document.getElementById('cx_'+r+'_'+cc);
+      if(el){el.className='cx cx-correct';el.querySelector('.cx-letter').style.display='block';}
+    });
+    var boxes=document.querySelectorAll('#gboxes'+qi+' .gq-box');
+    boxes.forEach(function(b){b.classList.add('correct');});
+  } else {
+    qw.classList.add('gno');fb.textContent='❌ قربت… ارجع للصفحات يمكن تلقى الجواب.';
+    var boxes=document.querySelectorAll('#gboxes'+qi+' .gq-box');
+    boxes.forEach(function(b){if(b.classList.contains('filled'))b.classList.add('wrong');});
+  }
+  if(ANS===QS.length) document.getElementById('bsc').style.display='inline-block';
+}
+
+function shsc(){
+  var pct=COR/QS.length;
+  document.getElementById('sn').textContent=COR+'/'+QS.length;
+  document.getElementById('sm').textContent=pct===1?'🏆 ممتاز! قرأت كل سطر بعين ثاقبة.':pct>=0.6?'💪 جيد جدًا! راجع الصفحات مرة أخرى.':'📖 لا بأس! المجلة كلها أمامك.';
+  document.getElementById('sw').classList.add('show');
+  document.getElementById('bsc').style.display='none';
+}
+
+/* ACCORDION */
+var ACC=[
+  {t:'النمو والتمويل',ic:'📈',items:['الفوز بالمركز الأول في بوابة التمويل لبنك المنشآت على مستوى التقنية المالية','تحقيق أعلى قيمة إعادة تمويل في تاريخ منافع — 120.5 مليون ريال','إطلاق حملة خصومات SME Financing — خصم 0.5% على الرسوم','14 شركة تقدمت بطلبات إعادة تمويل بـ 17.3 مليون ريال','9 شركات جديدة لبرنامج المنشآت — 6 حصلت تمويل بـ 6 مليون ريال','إطلاق محرك أتمتة الائتمان للمرحلة الثانية','إضافة Credit Line كنوع جديد من العروض المالية','هيكلة تشغيلية جديدة للقروض متعددة السحب']},
+  {t:'تمويل سلاسل الإمداد',ic:'🔗',items:['4 ندوات تعريفية لموردي أرامكو + 7 حملات بريدية','اجتماعات مع البنك العربي وبنك الرياض والبنك السعودي الفرنسي والبنك العربي الوطني','6 حملات بريدية لموردي الشركة السعودية للكهرباء','اجتماعات مع Natixis وBNPP وMUFG','تقديم العرض الفني RFI لتمويل الفواتير الحكومية','إعادة تطوير تجربة المورد في سلاسل الإمداد بالكامل','الربط الكامل مع مصرف الراجحي للأعمال B2B','تصميم وتطوير الربط مع SAP ERP لشركة TMC','تطوير بوابة المشتري + نظام أدمن العمليات والمستثمرين']},
+  {t:'المنتجات والرحلات الرقمية',ic:'🚀',items:['إطلاق رحلة تمويل الرواتب مباشرة عبر منصة منافع','تسليم التصميم الكامل + BRD لخاصية الاستثمار التلقائي','جلسة تدريب داخلية للمرحلة الأولى من برنامج الولاء','إعادة تصميم صفحة التصنيف وإطلاق صفحة التوظيف الجديدة','إضافة مكوّن جديد في نظام التصميم','50% من نظام التصميم على واجهة المستثمر — 20% على المقترض','تحسين نظام إدارة علاقات العملاء للمبيعات','إطلاق استبيان NPS للمستثمرين — النتيجة 40 (المستهدف 45)']},
+  {t:'التقنية والأتمتة',ic:'⚙️',items:['تطوير أداة ذكاء اصطناعي لفريق الالتزام على Slack','أتمتة جدول التدفقات النقدية للعروض المالية','لوحة تحكم لمتابعة تحصيل الأموال وتنفيذ الضمانات','أتمتة معدل SOFR — ربط مع الاحتياطي الفيدرالي في نيويورك','خاصية إصدار فواتير للمقترضين من نظام الأدمن','تطوير نظام دفتر الأستاذ','التحول الكامل من Oracle إلى نظام جسر للموارد البشرية']},
+  {t:'الشراكات والعروض',ic:'🤝',items:['تقديم عرض لشركة علم','تطوير حملة مخصصة للمستثمرين وتجهيزها للإطلاق','المشاركة في يوم الشمول المالي من البنك المركزي السعودي','المشاركة في أسبوع تمويل المنشآت الصغيرة والمتوسطة']},
+  {t:'الحوكمة والالتزام والتنظيم',ic:'🛡️',items:['إنهاء برنامج التوعية بالمخاطر','توثيق مشروع حماية البيانات الشخصية','استكمال رأي الالتزام لأتمتة السحب والإيداع','استكمال المتطلبات المالية والتنظيمية الدورية','تسليم التقرير السنوي للتدقيق للبنك المركزي السعودي','اعتماد موافقات حملات سلاسل الإمداد التسويقية']}
+];
+function buildAcc(){
+  var w=document.getElementById('acc-wrap'),h='';
+  ACC.forEach(function(s,i){
+    var items=s.items.map(function(it){return '<div class="acc-r"><div class="ad"></div>'+it+'</div>';}).join('');
+    h+='<div class="acc-item"><div class="acc-hd" id="ah'+i+'" onclick="ta('+i+')"><div class="acc-t"><span>'+s.ic+'</span>'+s.t+'</div><span class="acc-arr">▾</span></div><div class="acc-bd" id="ab'+i+'"><div class="acc-g">'+items+'</div></div></div>';
+  });
+  w.innerHTML=h;
+}
+function ta(i){
+  var hd=document.getElementById('ah'+i),bd=document.getElementById('ab'+i),op=bd.classList.contains('open');
+  document.querySelectorAll('.acc-hd').forEach(function(h){h.classList.remove('open');});
+  document.querySelectorAll('.acc-bd').forEach(function(b){b.classList.remove('open');});
+  if(!op){hd.classList.add('open');bd.classList.add('open');}
+}
+
+function swPT(el,panel){
+  document.querySelectorAll('.ptb').forEach(function(t){t.classList.remove('act');});el.classList.add('act');
+  document.querySelectorAll('.ppnl').forEach(function(p){p.classList.remove('act');});document.getElementById(panel).classList.add('act');
+}
+
+var saDone=false;
+function animStats(){
+  if(saDone)return;saDone=true;
+  document.querySelectorAll('.st-v[data-t]').forEach(function(el){
+    var t=parseInt(el.getAttribute('data-t'));var d=el.getAttribute('data-d')?parseFloat(el.getAttribute('data-d')):1;
+    var dur=1700,st=null;
+    function step(ts){if(!st)st=ts;var p=Math.min((ts-st)/dur,1);var v=t/d*p;el.textContent=d===1?Math.round(v):(Math.round(v*10)/10).toFixed(1);if(p<1)requestAnimationFrame(step);else el.textContent=d===1?t:(t/d).toFixed(1);}
+    requestAnimationFrame(step);
+  });
+  document.querySelectorAll('.bar-f[data-w]').forEach(function(el){setTimeout(function(){el.style.width=el.getAttribute('data-w')+'%';},150);});
+}
+
+/* PEOPLE */
+var PEOPLE=[
+  {n:'نجلاء الحارثي',r:'مصمم تجربة مستخدم'},
+  {n:'ليان العتيبي',r:'محلل ابتكار'},
+  {n:'محمد العساكر',r:'محلل اعمال'},
+  {n:'نواف الدرعاني',r:'مسؤول مشتريات'},
+  {n:'فهد السلمي',r:'محلل تطوير اعمال'},
+  {n:'ابراهيم الذييب',r:'محلل تطوير اعمال'},
+  {n:'محمد الحميدين',r:'مسؤول الجمارك'},
+  {n:'هيثم رديف',r:'قائد فريق خدمة العملاء'},
+  {n:'لمى العبدالعال',r:'اخصائي العمليات – سلاسل الإمداد'},
+  {n:'شوق المحمود',r:'مهندس أمن سيبراني'},
+  {n:'محمد الجودي',r:'مهندس برمجيات'},
+  {n:'Elsayed Mohamed',r:'مساعد'},
+  {n:'خالد الشهراني',r:'مسؤول حلول التمويل'},
+  {n:'نورة الأحمد',r:'محلل اعمال — متدربة'},
+  {n:'مشعل العاصمي',r:'مسؤول إدارة المخاطر'},
+  {n:'مالك الأحمدي',r:'مصمم تجربة مستخدم — متدرب'},
+  {n:'أحمد الحسنان',r:'أخصائي خدمة عملاء'},
+  {n:'أنس المجادعه',r:'مسؤول حلول التمويل'},
+  {n:'ناصر سنبل',r:'مسؤول أول حلول التمويل'},
+  {n:'عبدالعزيز الريمي',r:'مساعد الرئيس التنفيذي'},
+  {n:'علي الشهراني',r:'مسؤول أول حلول التمويل'},
+  {n:'سامر ابا الخيل',r:'مسؤول حلول التمويل'},
+  {n:'أحمد العواد',r:'مهندس برمجيات'},
+  {n:'ساره بن عشيوان',r:'مسؤول أول حلول التمويل'},
+  {n:'Muhammad Atif',r:'مهندس برمجيات أولى'},
+  {n:'فيصل الحميدان',r:'محلل إئتماني — متدرب'},
+  {n:'خالد الثيان',r:'مساعد النمو'},
+  {n:'عبدالرحمن المقبل',r:'محلل تطوير اعمال'},
+  {n:'لينا الشيخ',r:'مصمم تجربة مستخدم — متدربة'},
+  {n:'سحر الحوشان',r:'مساعد نمو — متدربة'}
+];
+var AVCS=['av1','av2','av3','av4','av5','av6','av7','av8'];
+function buildPeople(){
+  var g=document.getElementById('jg');
+  g.innerHTML=PEOPLE.map(function(p,i){
+    var av=AVCS[i%AVCS.length];
+    var init=p.n.charAt(0);
+    return '<div class="jc"><div class="j-av '+av+'">'+init+'</div><div class="j-nm">'+p.n+'</div><div class="j-rl">'+p.r+'</div></div>';
+  }).join('');
+}
+
+mkDots();buildCrossword();buildQuestions();buildAcc();buildPeople();updNav();
+</script>
+</body>
+</html>
